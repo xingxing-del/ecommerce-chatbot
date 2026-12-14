@@ -14,6 +14,12 @@ from models.message import Message
 from models.product import Product
 
 from .cart_service import CartService
+from .cn_shopping_guide import (
+    build_cn_shopping_prompt,
+    contains_chinese,
+    detect_shopping_intent,
+    verify_grounded_response,
+)
 from .product_service import ProductService
 from .vector_service import VectorService
 
@@ -352,7 +358,12 @@ class ChatService:
                 handle_parsing_errors=True,
             )
 
-            system_prompt = """You are Storey, an AI shopping assistant for an electronics e-commerce store.
+            intent_decision = detect_shopping_intent(user_message)
+
+            if contains_chinese(user_message):
+                system_prompt = build_cn_shopping_prompt(intent_decision)
+            else:
+                system_prompt = """You are Storey, an AI shopping assistant for an electronics e-commerce store.
             You help customers find the perfect tech products based on their needs and preferences.   
 
             Guidelines:            
@@ -438,6 +449,8 @@ class ChatService:
                     if Product.query.get(pid)
                 ]
 
+            grounding_audit = verify_grounded_response(message_text, products)
+
             return {
                 "id": ai_msg.id,
                 "content": message_text,
@@ -445,6 +458,8 @@ class ChatService:
                 "timestamp": ai_msg.created_at.isoformat(),
                 "products": products,
                 "type": ai_msg.message_type,
+                "intent": intent_decision.intent,
+                "groundingAudit": grounding_audit.to_dict(),
             }
 
         except Exception as e:

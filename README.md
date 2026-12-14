@@ -1,3 +1,6 @@
+> **Fork & Chinese E-Commerce Pre-Sales Customization** · Forked from [tomlin7/ecommerce-chatbot](https://github.com/tomlin7/ecommerce-chatbot) (MIT License).  
+> Added Chinese shopping intent routing, budget extraction, price/stock anti-hallucination verification in [`server/services/cn_shopping_guide.py`](server/services/cn_shopping_guide.py), and a 10-case offline evaluation benchmark in [`server/eval/shopping_eval.py`](server/eval/shopping_eval.py). See [中文定制与评测说明 (README_ZH.md)](README_ZH.md).
+
 # S-TORE: AI-Powered E-commerce Platform
 
 A full-stack e-commerce platform featuring an intelligent AI shopping assistant, vector-based product search with Pinecone, and a modern React/Next.js frontend. **Chatbot with advanced product search, recommendations, and order/cart management.**

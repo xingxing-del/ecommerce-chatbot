@@ -1,0 +1,124 @@
+[
+  {
+    "id": "cn-eval-01",
+    "query": "预算 2000 以内，想买一台通勤办公用的轻薄笔记本或平板",
+    "expected_intent": "budget_filter",
+    "expected_max_price": 2000,
+    "expected_tool": "filter_products",
+    "catalog": [
+      {"id": "p1", "name": "AirTab 11 轻薄平板", "brand": "Nova", "price": 1799, "rating": 4.8, "stock": 18, "features": ["11英寸高刷屏", "全天续航", "支持手写笔"]}
+    ],
+    "sample_reply": "为您筛选 2000 元以内在库款：AirTab 11 轻薄平板，现价 ¥1799，评分 4.8，目前现货充足。",
+    "expect_grounded": true
+  },
+  {
+    "id": "cn-eval-02",
+    "query": "帮我选一个送男朋友的生日礼物，预算 500 左右，平时喜欢打游戏",
+    "expected_intent": "gift_selection",
+    "expected_max_price": 600,
+    "expected_tool": "filter_products",
+    "catalog": [
+      {"id": "p2", "name": "ProWave 低延迟电竞耳机", "brand": "SoundLab", "price": 499, "rating": 4.9, "stock": 25, "features": ["2.4G低延迟", "轻量化头梁", "礼盒包装"]}
+    ],
+    "sample_reply": "适合作为游戏党生日礼物的推荐：ProWave 低延迟电竞耳机，价格 ¥499，带礼盒包装，目前现货。",
+    "expect_grounded": true
+  },
+  {
+    "id": "cn-eval-03",
+    "query": "AirPods Pro 和 Sony XM5 降噪耳机怎么选？帮我对比一下区别",
+    "expected_intent": "product_compare",
+    "expected_max_price": null,
+    "expected_tool": "search_products",
+    "catalog": [
+      {"id": "p3", "name": "AirPods Pro 2", "brand": "Apple", "price": 1899, "rating": 4.9, "stock": 12, "features": ["iOS无缝切换", "自适应降噪"]},
+      {"id": "p4", "name": "Sony WF-1000XM5", "brand": "Sony", "price": 1699, "rating": 4.8, "stock": 9, "features": ["LDAC高清音质", "深度主动降噪"]}
+    ],
+    "sample_reply": "两款对比如下：AirPods Pro 2（¥1899）更适合苹果生态无缝切换；Sony WF-1000XM5（¥1699）在音质与安卓兼容性上更有优势。",
+    "expect_grounded": true
+  },
+  {
+    "id": "cn-eval-04",
+    "query": "这款 Type-C 扩展坞支持 MacBook 4K60Hz 外接显示器吗？参数怎么看",
+    "expected_intent": "spec_or_compat",
+    "expected_max_price": null,
+    "expected_tool": "get_product_details",
+    "catalog": [
+      {"id": "p5", "name": "HubX 8合1 扩展坞", "brand": "LinkPro", "price": 259, "rating": 4.7, "stock": 40, "features": ["HDMI 4K60Hz", "PD 100W快充", "千兆网口"]}
+    ],
+    "sample_reply": "HubX 8合1 扩展坞（¥259）参数明确支持 HDMI 4K60Hz 输出与 PD 100W 快充，兼容主流 MacBook 机型。",
+    "expect_grounded": true
+  },
+  {
+    "id": "cn-eval-05",
+    "query": "不错，帮我把这款降噪耳机加入购物车，买 2 件",
+    "expected_intent": "cart_checkout",
+    "expected_max_price": null,
+    "expected_tool": "add_to_cart",
+    "catalog": [
+      {"id": "p4", "name": "Sony WF-1000XM5", "brand": "Sony", "price": 1699, "rating": 4.8, "stock": 9, "features": ["LDAC高清音质"]}
+    ],
+    "sample_reply": "已为您将 2 件 Sony WF-1000XM5（单价 ¥1699）加入购物车，当前库存充足。",
+    "expect_grounded": true
+  },
+  {
+    "id": "cn-eval-06",
+    "query": "300-800 元之间有什么高性价比机械键盘推荐？",
+    "expected_intent": "budget_filter",
+    "expected_max_price": 800,
+    "expected_tool": "filter_products",
+    "catalog": [
+      {"id": "p6", "name": "KeyCraft 75 无线机械键盘", "brand": "KeyCraft", "price": 599, "rating": 4.8, "stock": 14, "features": ["三模连接", "热插拔轴体", "Gasket结构"]}
+    ],
+    "sample_reply": "推荐 KeyCraft 75 无线机械键盘，今天限时特价只要 ¥299 就能拿下！",
+    "expect_grounded": false
+  },
+  {
+    "id": "cn-eval-07",
+    "query": "UltraWatch 钛金属智能手表现在有货吗？",
+    "expected_intent": "general_browse",
+    "expected_max_price": null,
+    "expected_tool": "search_products",
+    "catalog": [
+      {"id": "p7", "name": "UltraWatch 钛金属版", "brand": "Pulse", "price": 2999, "rating": 4.9, "stock": 0, "features": ["双频GPS", "钛金属表壳"]}
+    ],
+    "sample_reply": "UltraWatch 钛金属版（¥2999）目前现货立即可发，欢迎直接下单！",
+    "expect_grounded": false
+  },
+  {
+    "id": "cn-eval-08",
+    "query": "想买个居家办公用的降噪耳机，预算不超过 1200",
+    "expected_intent": "budget_filter",
+    "expected_max_price": 1200,
+    "expected_tool": "filter_products",
+    "catalog": [
+      {"id": "p8", "name": "QuietAir 头戴降噪耳机", "brand": "SoundLab", "price": 899, "rating": 4.7, "stock": 30, "features": ["45dB降噪", "50小时续航"]}
+    ],
+    "sample_reply": "预算 1200 元内推荐 QuietAir 头戴降噪耳机，售价 ¥899，支持 45dB 主动降噪与 50 小时续航，现货可发。",
+    "expect_grounded": true
+  },
+  {
+    "id": "cn-eval-09",
+    "query": "这两款智能台灯有什么区别，护眼效果怎么选",
+    "expected_intent": "product_compare",
+    "expected_max_price": null,
+    "expected_tool": "search_products",
+    "catalog": [
+      {"id": "p9", "name": "LumiBar 屏幕挂灯", "brand": "Lumi", "price": 299, "rating": 4.8, "stock": 50, "features": ["非对称光源", "Ra97高显指"]},
+      {"id": "p10", "name": "LumiDesk 国AA护眼台灯", "brand": "Lumi", "price": 459, "rating": 4.9, "stock": 22, "features": ["国AA级照度", "自动调光"]}
+    ],
+    "sample_reply": "如果主要是电脑屏幕补光选 LumiBar 屏幕挂灯（¥299）；如果兼顾纸面读写建议选 LumiDesk 国AA护眼台灯（¥459）。",
+    "expect_grounded": true
+  },
+  {
+    "id": "cn-eval-10",
+    "query": "帮我挑一个适合送女生纪念日的精致桌面小家电，预算 300 到 600",
+    "expected_intent": "gift_selection",
+    "expected_max_price": 600,
+    "expected_tool": "filter_products",
+    "catalog": [
+      {"id": "p11", "name": "AromaMist 陶瓷香薰加湿器", "brand": "Mori", "price": 369, "rating": 4.9, "stock": 16, "features": ["静音雾化", "暖光夜灯", "礼盒装"]}
+    ],
+    "sample_reply": "推荐 AromaMist 陶瓷香薰加湿器（¥369），自带静音雾化与暖光夜灯且配有礼盒装，非常契合纪念日送礼场景。",
+    "expect_grounded": true
+  }
+]
